@@ -27,7 +27,7 @@ For an optimized Node build keep the same environment for npm run build and npm 
 
 ## Optional coach
 
-Set OPENAI_API_KEY only in the FastAPI process environment. Optional OPENAI_MODEL defaults to gpt-5.4-mini. After sign-in the optional coach sends the displayed scenario and priority to OpenAI only when clicked. Requests may incur charges. The keyless path returns 503 and keeps local projections available. Live provider execution has not been tested. The relationship exercises are fictional shared-screen activities. Do not enter sensitive information.
+For Groq run `python -m api.start_groq` instead of the uvicorn command. It prompts locally and sends one fictional test request before starting. GROQ_API_KEY takes priority with no automatic retries on another provider. For OpenAI set OPENAI_API_KEY only in the FastAPI process environment. Optional OPENAI_MODEL defaults to gpt-5.4-mini. After sign-in the optional coach sends the displayed scenario and priority to the configured provider only when clicked. Requests may incur charges. The keyless path returns 503 and keeps local projections available. Live provider execution has not been tested. The relationship exercises are fictional shared-screen activities. Do not enter sensitive information.
 
 ## Verification
 
@@ -39,4 +39,4 @@ Before external account use, replace the single-process auth and local storage w
 
 Enter “Should I move abroad?” on Home and choose an obstacle. Compare paths uses example numbers until you edit them. Topic detection uses local keywords. Cards still open the original calculator directly. Together opens a solo conversation exercise with editable wording. Its two-role mode is a fictional demonstration on one screen. Both roles must include a priority to compare. The shared exercise has no AI or save action. The original Together games remain available through the discovery link.
 
-In server mode sign in first. Set OPENAI_API_KEY on the API process to enable optional follow-ups. Clicking Ask sends the situation, priority and topic category through FastAPI to OpenAI. Never enter confidential information in this demo. Provider calls were mocked in tests. No separate partner accounts, automatic memory extraction or diagnosis.
+In server mode sign in first. Use the Groq launcher or set OPENAI_API_KEY on the API process to enable optional follow-ups. Clicking Ask sends the situation, priority and topic category through FastAPI to the configured provider. Never enter confidential information in this demo. Provider calls were mocked in tests. No separate partner accounts, automatic memory extraction or diagnosis.

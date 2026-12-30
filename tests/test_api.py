@@ -4,7 +4,7 @@ from api.main import app
 from unittest.mock import patch
 class Account(unittest.TestCase):
  def test_flow(self):
-  with tempfile.TemporaryDirectory() as td,patch.dict(os.environ,{'ELSEVOY_DB':td+'/test.db','OPENAI_API_KEY':''}):
+  with tempfile.TemporaryDirectory() as td,patch.dict(os.environ,{'ELSEVOY_DB':td+'/test.db','OPENAI_API_KEY':'','GROQ_API_KEY':''}):
    c=TestClient(app,headers={'x-elsevoy':'1'})
    p=dict(decision='Move?',priority='money',focus='move',income=70000,expenses=40000,savings=100000,hours=12,pay=140000,cost=80000,upfront=150000,free=8,gap=0)
    def auth(u,act='register'):

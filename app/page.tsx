@@ -471,7 +471,7 @@ export default function App() {
                 <>
                   <p>
                     Optional AI follow-up sends this question, priority and
-                    figures to OpenAI.
+                    figures to the configured AI service (Groq or OpenAI).
                   </p>
                   <button
                     disabled={wait}

@@ -73,7 +73,7 @@ export default function Guide({
     <aside>
       <p>
         Optional AI coaching sends only the situation and your selected priority
-        to OpenAI. Leave out names and private messages.
+        to the configured AI service (Groq or OpenAI). Leave out names and private messages.
       </p>
       <button disabled={loading || !topic.trim() || !goal} onClick={ask}>
         {loading ? "Thinking…" : "Ask for a follow-up"}
