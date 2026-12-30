@@ -1,4 +1,5 @@
 "use client";
+import Guide from "./Guide";
 import { Chart, Icon } from "./visual";
 import { useState, useEffect } from "react";
 import { stories, names, sample, simulate, type Twin } from "./model";
@@ -49,6 +50,7 @@ export default function App() {
     [wait, busy] = useState(false),
     [ai, reply] = useState("");
   function go(i: number) {
+    if(page===6 || page===7 || i===0) ask("");
     step(i);
     say("");
     reply("");
@@ -81,20 +83,7 @@ export default function App() {
   function start() {
     const s = q.trim();
     if (!s) return say("Choose an example or type a question.");
-    const f = /together|couple|partner|relationship|marri/i.test(s)
-      ? "couple"
-      : /move|relocat|abroad|city/i.test(s)
-        ? "move"
-        : /startup|business|freelanc/i.test(s)
-          ? "business"
-          : /job|career|switch|work/i.test(s)
-            ? "career"
-            : null;
-    if (!f)
-      return say(
-        "Choose the closest example below to use your question with its numbers.",
-      );
-    select(f, s);
+    go(6);
   }
   function save(clear = false) {
     run(async () => {
@@ -202,10 +191,15 @@ export default function App() {
             <Icon i={1} />
             Explore
           </a>
-          <a href="/demo/index.html#together">
+          <button
+            onClick={() => {
+              ask("");
+              go(7);
+            }}
+          >
             <Icon i={2} />
             Together
-          </a>
+          </button>
           <button className={page === 5 ? "active" : ""} onClick={() => go(5)}>
             <Icon i={3} />
             My twin
@@ -281,13 +275,37 @@ export default function App() {
                 </button>
               ))}
             </div>
-            <a className="pair" href="/demo/index.html#together">
+            <button
+              style={{ width: "100%", alignItems: "start" }}
+              className="pair"
+              onClick={() => {
+                ask("");
+                go(7);
+              }}
+            >
               <small>TOGETHER　 /　 SHARED SCREEN</small>
               <h2>We see things differently. Can we talk?</h2>Explore both
               perspectives →
-            </a>
+            </button>
           </>
         ) : null}
+        {(page === 6 || page === 7) && (
+          <Guide
+            key={page}
+            relationship={page === 7}
+            question={page === 7 ? "" : q}
+            enabled={server && !!user}
+            compare={(f, text, t) => {
+              const draft = sample(f);
+              set({
+                ...draft,
+                decision: text.trim() || draft.decision,
+                priority: t ? (f === "couple" ? "together" : "time") : "money",
+              });
+              go(2);
+            }}
+          />
+        )}
         {page > 0 && page < 4 && (
           <>
             <small>ABOUT YOU　 /　 {page} OF 3</small>

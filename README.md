@@ -1,4 +1,4 @@
-# Elsevoy Stage 10
+# Elsevoy Stage 11
 
 Use Node 24 and Python 3.12. Run from the extracted project root. Use fictional inputs. This is a development build.
 
@@ -34,3 +34,9 @@ Set OPENAI_API_KEY only in the FastAPI process environment. Optional OPENAI_MODE
 Run npm test and python -m unittest discover tests with dependencies installed. The projection pays upfront at the transition before the next paycheque and models the same 12-month horizon for each alternative. The twin is a confirmed snapshot, not model training. The previous sandbox runs independently in public/demo.
 
 Before external account use, replace the single-process auth and local storage with managed identity and a durable database, verify the deployment proxy, set secure cookies and HTTPS, enforce rate and spend limits, implement account erasure and retention controls, and test consent isolation. Do not expose this development API publicly.
+
+## Stage 11 walkthrough
+
+Enter “Should I move abroad?” on Home and choose an obstacle. Compare paths uses example numbers until you edit them. Topic detection uses local keywords. Cards still open the original calculator directly. Together opens a solo conversation exercise with editable wording. Its two-role mode is a fictional demonstration on one screen. Both roles must include a priority to compare. The shared exercise has no AI or save action. The original Together games remain available through the discovery link.
+
+In server mode sign in first. Set OPENAI_API_KEY on the API process to enable optional follow-ups. Clicking Ask sends the situation, priority and topic category through FastAPI to OpenAI. Never enter confidential information in this demo. Provider calls were mocked in tests. No separate partner accounts, automatic memory extraction or diagnosis.

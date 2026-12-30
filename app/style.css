@@ -606,3 +606,8 @@ summary {
 .search button{flex:none}
 .search input{flex:1}
 @media(max-width:740px){.land:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 8%,#03151c88 29%,#03151c70 40%,transparent 49%,transparent 66%,#06151b 85%)}article h1{text-shadow:0 2px 14px #0009}}
+.guide textarea{display:block;width:100%;background:#091e27;color:#eef6fa;border:1px solid #42606a;border-radius:14px;padding:16px;font:inherit;resize:vertical;margin:10px 0}
+.guide a{display:block;padding:18px 0;color:var(--gold)}
+.guide .line{border-left:2px solid var(--gold);padding:0 16px;margin:24px 0}
+.guide button:disabled{opacity:.52;cursor:default}
+.guide .selected{background:#294448}
